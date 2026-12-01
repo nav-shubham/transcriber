@@ -1,0 +1,9 @@
+# One term, name, or acronym per line (lines starting with # are ignored).
+# Entries are joined with commas and truncated to ~800 characters as initial_prompt.
+CTranslate2
+faster-whisper
+PyAV
+Kubernetes
+PostgreSQL
+EBITDA
+ICAI

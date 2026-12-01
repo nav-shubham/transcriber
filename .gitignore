@@ -1,0 +1,15 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Model caches & portable binaries
+models/
+whisper-cpp/
+
+# Outputs & logs
+transcripts/
+*.log
+*.part
