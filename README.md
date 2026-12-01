@@ -58,6 +58,8 @@ uv run transcribe lecture.mp4 -m small.en
 
 Models are downloaded once into `./models` (`local_files_only=True` is always used afterward so no network requests are made).
 
+Files longer than **17 minutes** are automatically split into temporary **15-minute** (`< 17 min`) 16 kHz mono WAV chunks during transcription to keep RAM usage low on 4–8 GB systems, then stitched seamlessly into one `.txt` transcript.
+
 ## Troubleshooting
 
 ### Immediate crash (`Illegal instruction` / exit code `-1073741795`) on an old CPU
