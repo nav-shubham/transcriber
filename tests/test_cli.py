@@ -38,3 +38,14 @@ def test_decode_audio_prefix_truncates_to_max_seconds(tmp_path: Path) -> None:
     assert audio.dtype == np.float32
     assert len(audio) <= int(0.5 * SAMPLE_RATE) + 1024
     assert len(audio) > 0
+
+
+def test_parser_defaults_to_multilingual_auto_detect() -> None:
+    parser = cli.build_parser()
+    args = parser.parse_args(["sample.mp4"])
+    assert args.model == "base"
+    assert args.language == "auto"
+
+    args_hi = parser.parse_args(["sample.mp4", "-l", "hi", "-m", "small"])
+    assert args_hi.language == "hi"
+    assert args_hi.model == "small"

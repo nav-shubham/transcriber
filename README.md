@@ -38,7 +38,8 @@ uv run transcribe lecture.mp4 -m small.en
 - `INPUT [INPUT ...]` — one or more audio/video files or folders (`mp3`, `wav`, `m4a`, `aac`, `flac`, `ogg`, `opus`, `wma`, `mp4`, `mkv`, `avi`, `mov`, `webm`, `flv`, `wmv`, `ts`)
 - `--recursive` — scan subfolders recursively
 - `-o, --out DIR` — output folder (default: `./transcripts`)
-- `-m, --model NAME` — Whisper model (default: `small.en`; also `tiny.en`, `base.en`, `medium.en`, or any faster-whisper model name)
+- `-m, --model NAME` — Whisper model (default: `base` for multilingual + 4 GB RAM compatibility; also `tiny`, `small`, `medium`, or English-only `tiny.en`, `base.en`, `small.en`, `medium.en`)
+- `-l, --language LANG` — spoken language code (`en`, `hi`, `mr`, `es`, `zh`, etc.) or `auto` to auto-detect from the first 30 seconds (default: `auto`)
 - `--beam-size N` — beam size (default: `1` for speed on old CPUs; higher is more accurate but slower)
 - `--threads N` — CPU threads (default: number of physical cores)
 - `--pause SECONDS` — silence gap threshold to start a new paragraph (default: `1.5`)
@@ -49,10 +50,11 @@ uv run transcribe lecture.mp4 -m small.en
 
 ## Model Choice Guidance
 
-- **`base.en`** (~150 MB): Best for speed on older CPU-only PCs. Good enough for clean single-speaker speech.
-- **`small.en`** (~500 MB, default): Best balance of accuracy and speed for lectures, meetings, and accented or noisy English audio.
-- **`tiny.en`** (~75 MB): Fastest, use only if `base.en` is too slow.
-- **`medium.en`** (~1.5 GB): Higher accuracy, usually too slow for CPU-only older machines.
+- **`base`** (~150 MB, default): Multilingual (English, Hindi, Marathi, Spanish, Chinese, etc.) and fits comfortably on 4 GB RAM PCs.
+- **`base.en`** (~150 MB): Best for speed on older CPU-only PCs when audio is English-only.
+- **`small` / `small.en`** (~500 MB): Higher accuracy for accented, noisy, or regional-language audio (may fail with `mkl_malloc: failed to allocate memory` on 4 GB RAM systems with low free memory).
+- **`tiny` / `tiny.en`** (~75 MB): Fastest, use only if `base` is too slow.
+- **`medium` / `medium.en`** (~1.5 GB): Higher accuracy, usually too slow/heavy for 4 GB RAM CPU-only machines.
 
 Models are downloaded once into `./models` (`local_files_only=True` is always used afterward so no network requests are made).
 

@@ -291,18 +291,28 @@ def transcribe_file(
     output_path: Path,
     beam_size: int = 1,
     pause: float = 1.5,
+    language: str | None = None,
     initial_prompt: str | None = None,
     warn_fn: Callable[[str], None] | None = None,
-) -> tuple[float, float]:
+) -> tuple[float, float, str | None, float]:
     """Transcribe input_path via PyAV (with ffmpeg WAV fallback) into output_path.
 
-    Returns (audio_duration_seconds, wall_seconds).
+    Returns (audio_duration_seconds, wall_seconds, detected_language, language_probability).
     """
     probed_duration = probe_duration_seconds(input_path)
     _warn_if_long(probed_duration, input_path.name, warn_fn)
 
+    lang_arg = None if (language is None or language.lower() == "auto") else language
+    if not model.model.is_multilingual:
+        if lang_arg and lang_arg != "en" and warn_fn is not None:
+            warn_fn(
+                f"Warning: '{input_path.name}' uses an English-only model (.en); "
+                f"ignoring --language {lang_arg} and using 'en'."
+            )
+        lang_arg = "en"
+
     transcribe_kwargs = {
-        "language": "en",
+        "language": lang_arg,
         "beam_size": beam_size,
         "vad_filter": True,
         "condition_on_previous_text": False,
@@ -344,4 +354,6 @@ def transcribe_file(
             )
 
     part_path.replace(output_path)
-    return duration, wall_seconds
+    detected_lang = getattr(info, "language", None)
+    lang_prob = float(getattr(info, "language_probability", 0.0) or 0.0)
+    return duration, wall_seconds, detected_lang, lang_prob

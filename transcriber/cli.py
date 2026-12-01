@@ -46,9 +46,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-m",
         "--model",
-        default="small.en",
+        default="base",
         metavar="NAME",
-        help="Whisper model name (default: small.en).",
+        help="Whisper model name (default: base; use base.en/small.en for English-only).",
+    )
+    parser.add_argument(
+        "-l",
+        "--language",
+        default="auto",
+        metavar="LANG",
+        help="Language code (e.g. en, hi, mr, es, zh) or 'auto' to auto-detect (default: auto).",
     )
     parser.add_argument(
         "--beam-size",
@@ -175,20 +182,23 @@ def main(argv: list[str] | None = None) -> int:
     for task in pending_tasks:
         logger.info("START %s -> %s", task.input_path, task.output_path)
         try:
-            duration, elapsed = transcribe_file(
+            duration, elapsed, detected_lang, lang_prob = transcribe_file(
                 model=model,
                 input_path=task.input_path,
                 part_path=task.part_path,
                 output_path=task.output_path,
                 beam_size=args.beam_size,
                 pause=args.pause,
+                language=args.language,
                 initial_prompt=initial_prompt,
                 warn_fn=warn,
             )
             done_count += 1
+            lang_info = f"{detected_lang} ({lang_prob:.0%})" if detected_lang else args.language
             logger.info(
-                "END %s | duration=%.1fs | time=%.1fs",
+                "END %s | lang=%s | duration=%.1fs | time=%.1fs",
                 task.input_path,
+                lang_info,
                 duration,
                 elapsed,
             )
