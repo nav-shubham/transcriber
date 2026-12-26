@@ -13,3 +13,4 @@ whisper-cpp/
 transcripts/
 *.log
 *.part
+.venv-*/
