@@ -1,3 +1,5 @@
+> **Archived.** Replaced by the Rust version: [nav-shubham/transcriber-rs](https://github.com/nav-shubham/transcriber-rs).
+
 # Offline Audio/Video Transcriber
 
 Offline, CPU-friendly Windows CLI tool that converts English audio and video files into plain-text transcripts using `faster-whisper` (CTranslate2). No GUI, no cloud APIs, no telemetry.
